@@ -6,6 +6,7 @@ import { Bewertung } from "./Bewertung.tsx";
 import { Bild } from "./Bild.tsx";
 import { Gebiet, PreisStufe } from "./Marken.tsx";
 import { Logo } from "./App.tsx";
+import { Auswahl } from "./Auswahl.tsx";
 
 export type Filter = {
   suche: string;
@@ -66,23 +67,20 @@ export function Liste({ index: { whiskys, bilder }, kopfLeiste, filter, setFilte
     }
   });
 
-  const ausgewaehlt = filter.region || filter.destillerie || filter.aroma || filter.bewertung || filter.preis !== null;
-  const auswahl = (feld: "destillerie" | "aroma", titel: string, optionen: [string, number][]) => (
-    <label className={filter[feld] ? "auswahl an" : "auswahl"}>
-      <span>{titel}</span>
-      <select value={filter[feld] ?? ""} onChange={e => setFilter({ ...filter, [feld]: e.target.value || null })}>
-        <option value="">Alle</option>
-        {optionen.map(([w, n]) => <option key={w} value={w}>{w} ({n})</option>)}
-      </select>
-    </label>
-  );
+  const ausgewaehlt = !!(filter.suche || filter.region || filter.destillerie || filter.aroma || filter.bewertung || filter.preis !== null);
+  const liste = (zahl: Map<string, number>, ordnung: (a: string, b: string) => number) =>
+    [...zahl].sort((a, b) => ordnung(a[0], b[0])).map(([w, n]) => ({ wert: w, text: w, zahl: n }));
 
   return (
     <div className="seite">
       <header className="kopf">
         <div className="titelzeile"><h1><Logo />Ralfs Whisky</h1>{kopfLeiste}</div>
-        <input className="suche" type="search" placeholder="Suchen: Name, Destillerie, Geschmack, Fass …" value={filter.suche}
-          onChange={e => setFilter({ ...filter, suche: e.target.value })} />
+        <div className="suchzeile">
+          <input className="suche" type="search" placeholder="Suchen: Name, Destillerie, Geschmack, Fass …" value={filter.suche}
+            onChange={e => setFilter({ ...filter, suche: e.target.value })} />
+          <button className={ausgewaehlt ? "zuruecksetzen" : "zuruecksetzen ruhig"} title="Suche und alle Filter zurücksetzen"
+            onClick={() => setFilter({ ...OHNE_FILTER, sortierung: filter.sortierung })}>Alle</button>
+        </div>
 
         <div className="regionen" role="group" aria-label="Whisky-Gebiet">
           {[...REGIONEN, ANDERE].map(r => {
@@ -99,30 +97,21 @@ export function Liste({ index: { whiskys, bilder }, kopfLeiste, filter, setFilte
         </div>
 
         <div className="auswahlfelder">
-          <button className={ausgewaehlt ? "chip alle" : "chip alle an"} title="Alle Auswahlfelder zurücksetzen"
-            onClick={() => setFilter({ ...OHNE_FILTER, suche: filter.suche, sortierung: filter.sortierung })}>Alle</button>
-          {auswahl("destillerie", "Destillerie", [...destZahl].sort((a, b) => a[0].localeCompare(b[0], "de")))}
-          {auswahl("aroma", "Geschmack", [...aromaZahl].sort((a, b) => AROMEN.indexOf(a[0] as never) - AROMEN.indexOf(b[0] as never)))}
-          <label className={filter.bewertung ? "auswahl an" : "auswahl"}>
-            <span>Ralf Ranking</span>
-            <select value={filter.bewertung ?? ""} onChange={e => setFilter({ ...filter, bewertung: e.target.value || null })}>
-              <option value="">Alle</option>
-              <option value="favorit">♥ Favorit ({bewBasis.filter(w => w.favorit).length})</option>
-              {[3, 2, 1].map(i => (
-                <option key={i} value={i}>{"R".repeat(i)}{i < 3 ? " und mehr" : ""} ({bewBasis.filter(w => R(w) >= i).length})</option>
-              ))}
-              <option value="ohne">Ohne Ranking ({bewBasis.filter(w => passtBewertung(w, "ohne")).length})</option>
-              <option value="nichtMeins">✗ Nicht meins ({bewBasis.filter(w => w.nichtMeins).length})</option>
-            </select>
-          </label>
-          <label className={filter.preis !== null ? "auswahl an" : "auswahl"}>
-            <span>Preis</span>
-            <select value={filter.preis ?? ""} onChange={e => setFilter({ ...filter, preis: e.target.value === "" ? null : Number(e.target.value) })}>
-              <option value="">Alle</option>
-              {[1, 2, 3, 4].map(i => <option key={i} value={i}>{"€".repeat(i)} ({preisZahl.get(String(i)) ?? 0})</option>)}
-              <option value={0}>ohne Angabe ({preisZahl.get("0") ?? 0})</option>
-            </select>
-          </label>
+          <Auswahl titel="Destillerie" wert={filter.destillerie} setze={x => setFilter({ ...filter, destillerie: x })}
+            optionen={liste(destZahl, (a, b) => a.localeCompare(b, "de"))} />
+          <Auswahl titel="Geschmack" wert={filter.aroma} setze={x => setFilter({ ...filter, aroma: x })}
+            optionen={liste(aromaZahl, (a, b) => AROMEN.indexOf(a as never) - AROMEN.indexOf(b as never))} />
+          <Auswahl titel="Ralf Ranking" wert={filter.bewertung} setze={x => setFilter({ ...filter, bewertung: x })} optionen={[
+            { wert: "favorit", text: "♥ Favorit", zahl: bewBasis.filter(w => w.favorit).length },
+            ...[3, 2, 1].map(i => ({ wert: String(i), text: "R".repeat(i) + (i < 3 ? "+" : ""), zahl: bewBasis.filter(w => R(w) >= i).length })),
+            { wert: "ohne", text: "Ohne Ranking", zahl: bewBasis.filter(w => passtBewertung(w, "ohne")).length },
+            { wert: "nichtMeins", text: "✗ Nicht meins", zahl: bewBasis.filter(w => w.nichtMeins).length },
+          ]} />
+          <Auswahl titel="Preis" wert={filter.preis === null ? null : String(filter.preis)}
+            setze={x => setFilter({ ...filter, preis: x === null ? null : Number(x) })} optionen={[
+              ...[1, 2, 3, 4].map(i => ({ wert: String(i), text: "€".repeat(i), zahl: preisZahl.get(String(i)) ?? 0 })),
+              { wert: "0", text: "ohne Preis", zahl: preisZahl.get("0") ?? 0 },
+            ]} />
         </div>
         <div className="leiste">
           <p className="anzahl">{treffer.length} von {whiskys.length} Whiskys</p>
