@@ -1,0 +1,13 @@
+// "App key" aus der Dropbox App Console (https://www.dropbox.com/developers/apps).
+// Der App key ist nicht geheim – das "App secret" wird NICHT benötigt (PKCE).
+// Leer = Dropbox noch nicht eingerichtet: die App läuft dann nur am PC mit den Daten aus data/ (docs/ANLEITUNG-Dropbox.md).
+export const DROPBOX_APP_KEY = '';
+
+// Dateien im App-Ordner Dropbox/Apps/<App-Name>/
+//   index.json                  alle Whiskys (schreibt tools/nach-dropbox.ts vom PC aus)
+//   whiskys/<id>/bild.jpg        Flaschenfoto, bild_klein.jpg = Vorschaubild
+//   bewertungen.json            eigene Bewertungen RRR (schreibt die App)
+//   whiskys/<id>/whisky.json     einzelner Whisky; in der App bearbeitete holt tools/nach-dropbox.ts zurück nach data/
+export const DBX_INDEX = '/index.json';
+export const DBX_BEWERTUNGEN = '/bewertungen.json';
+export const dbxBild = (id: string, klein: boolean) => `/whiskys/${id}/${klein ? 'bild_klein.jpg' : 'bild.jpg'}`;
