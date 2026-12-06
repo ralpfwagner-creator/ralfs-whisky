@@ -3,7 +3,7 @@
 **Adresse der App:** https://ralpfwagner-creator.github.io/ralfs-whisky/
 
 Die App speichert Whiskys, Flaschenfotos und dein Ralf Ranking in deiner Dropbox im Ordner
-`Dropbox/Apps/Ralf WHISKY App/`. Dafür braucht es einmalig eine eigene „Dropbox-App“,
+`Dropbox/Apps/Ralfs WHISKY/`. Dafür braucht es einmalig eine eigene „Dropbox-App“,
 genau wie bei der Rezepte- und der ToDo-App.
 
 ## 1. Dropbox-App anlegen (einmalig, ca. 3 Minuten)
@@ -12,7 +12,7 @@ genau wie bei der Rezepte- und der ToDo-App.
 2. **„Create app“** klicken.
    - **Choose an API:** „Scoped access“
    - **Choose the type of access:** **„App folder“**
-   - **Name your app:** `Ralf WHISKY App` (ist der Name schon vergeben, einen ähnlichen wählen und Claude Bescheid geben)
+   - **Name your app:** `Ralfs WHISKY` (ist der Name schon vergeben, einen ähnlichen wählen und Claude Bescheid geben)
    - **„Create app“** klicken.
 3. Reiter **„Permissions“**: Diese Haken setzen und unten **„Submit“** klicken:
    - `files.metadata.read`
@@ -30,7 +30,7 @@ genau wie bei der Rezepte- und der ToDo-App.
 
 1. App starten (`npm run dev`) und http://localhost:5181 öffnen – oder gleich die veröffentlichte App.
 2. Oben rechts auf die Statusanzeige (⚙) → **„Mit Dropbox verbinden“** → anmelden → **„Zulassen“**.
-3. Dropbox legt jetzt den Ordner `Apps/Ralf WHISKY App` an.
+3. Dropbox legt jetzt den Ordner `Apps/Ralfs WHISKY` an.
 
 ## 3. Whiskys hochladen
 
@@ -38,7 +38,7 @@ genau wie bei der Rezepte- und der ToDo-App.
 npm run nach-dropbox
 ```
 
-kopiert alle Whiskys und Fotos in den Dropbox-Ordner am PC (`T:\Cloudspace\Dropbox\Apps\Ralf WHISKY App`).
+kopiert alle Whiskys und Fotos in den Dropbox-Ordner am PC (`T:\Cloudspace\Dropbox\Apps\Ralfs WHISKY`).
 Der Dropbox-Client lädt sie hoch. Neue Importe (`tools/speichern.ts`) werden ab dann automatisch mitkopiert.
 
 ## Gut zu wissen

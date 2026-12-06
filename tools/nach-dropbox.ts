@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { baueIndex } from "./index.ts";
 
 // Entsteht, sobald die App zum ersten Mal mit Dropbox verbunden wurde (Name = Name der Dropbox-App)
-export const DROPBOX_APP_ORDNER = process.env.WHISKY_DROPBOX ?? "T:/Cloudspace/Dropbox/Apps/Ralf WHISKY App";
+export const DROPBOX_APP_ORDNER = process.env.WHISKY_DROPBOX ?? "T:/Cloudspace/Dropbox/Apps/Ralfs WHISKY";
 
 export function nachDropbox(): string {
   if (!fs.existsSync(DROPBOX_APP_ORDNER)) {

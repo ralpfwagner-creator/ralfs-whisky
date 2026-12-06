@@ -55,7 +55,7 @@ export function Einstellungen({ fehler, schliessen }: { fehler: string | null; s
           <>
             <p>
               Whiskys, Flaschenfotos und dein Ralf Ranking liegen in deiner Dropbox
-              (<code>Apps/Ralf WHISKY App</code>). Nach dem Verbinden sind sie auf jedem Gerät da.
+              (<code>Apps/Ralfs WHISKY</code>). Nach dem Verbinden sind sie auf jedem Gerät da.
             </p>
             {quelle() === "lokal" && <p className="leise">Ohne Verbindung zeigt die App am PC die Whiskys aus dem Projektordner.</p>}
             <div className="knoepfe">

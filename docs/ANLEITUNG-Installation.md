@@ -2,7 +2,7 @@
 
 **Adresse der App:** https://ralpfwagner-creator.github.io/ralfs-whisky/
 
-Die Whiskys liegen in deiner Dropbox (`Dropbox/Apps/Ralf WHISKY App/`). Auf einem neuen Gerät
+Die Whiskys liegen in deiner Dropbox (`Dropbox/Apps/Ralfs WHISKY/`). Auf einem neuen Gerät
 musst du nichts importieren: App installieren, einmal mit Dropbox verbinden, fertig.
 
 ---
@@ -54,8 +54,8 @@ musst du nichts importieren: App installieren, einmal mit Dropbox verbinden, fer
 
 | Anzeige / Problem | Lösung |
 |---|---|
-| Dropbox meldet **„Invalid redirect_uri“** | In der Dropbox App Console (https://www.dropbox.com/developers/apps → „Ralf WHISKY App“ → Settings → Redirect URIs) muss `https://ralpfwagner-creator.github.io/ralfs-whisky/` eingetragen sein, **mit** Schrägstrich am Ende. |
+| Dropbox meldet **„Invalid redirect_uri“** | In der Dropbox App Console (https://www.dropbox.com/developers/apps → „Ralfs WHISKY“ → Settings → Redirect URIs) muss `https://ralpfwagner-creator.github.io/ralfs-whisky/` eingetragen sein, **mit** Schrägstrich am Ende. |
 | Oben rechts steht **„Nicht verbunden“** | Auf die Anzeige tippen → „Mit Dropbox verbinden“. |
 | **„Sync-Fehler“** | Auf die Anzeige tippen. Dort steht die Fehlermeldung. Meist hilft **„Jetzt synchronisieren“**. |
 | iPhone: Nach dem Verbinden sind keine Whiskys da | Wahrscheinlich wurde in Safari statt in der Home-Bildschirm-App verbunden. Die App vom Home-Bildschirm öffnen und dort verbinden. |
-| Gerät verloren | Auf https://www.dropbox.com/account/connected_apps den Zugriff von „Ralf WHISKY App“ entfernen. Danach auf den anderen Geräten neu verbinden. |
+| Gerät verloren | Auf https://www.dropbox.com/account/connected_apps den Zugriff von „Ralfs WHISKY“ entfernen. Danach auf den anderen Geräten neu verbinden. |
