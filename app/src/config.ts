@@ -11,3 +11,6 @@ export const DROPBOX_APP_KEY = 'x0dl6nbzw4abv56';
 export const DBX_INDEX = '/index.json';
 export const DBX_BEWERTUNGEN = '/bewertungen.json';
 export const dbxBild = (id: string, klein: boolean) => `/whiskys/${id}/${klein ? 'bild_klein.jpg' : 'bild.jpg'}`;
+
+// Import aus der App: Fotos/PDFs landen hier und werden am PC mit Claude Code zu Whiskys (danach in eingang/erledigt)
+export const DBX_EINGANG = '/eingang';

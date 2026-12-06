@@ -5,7 +5,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { Whisky } from "../../shared/whisky.ts";
 import * as dbx from "./dropbox.ts";
-import { DBX_INDEX, DBX_BEWERTUNGEN, dbxBild } from "./config.ts";
+import { DBX_INDEX, DBX_BEWERTUNGEN, DBX_EINGANG, dbxBild } from "./config.ts";
 
 export type Index = { formatVersion: 1; whiskys: Whisky[]; bilder: Record<string, string> };
 export type Quelle = "dropbox" | "lokal" | "keine";
@@ -234,6 +234,31 @@ export type NeuesBild = { gross: Blob; klein: Blob };
 async function legeAb(url: string, inhalt: BodyInit) {
   const r = await fetch(url, { method: "PUT", body: inhalt });
   if (!r.ok) throw new Error(`Speichern fehlgeschlagen (HTTP ${r.status}): ${await r.text()}`);
+}
+
+// ---------- Import: Fotos und PDFs in den Eingang ----------
+// Die App liest keine Whiskys aus Bildern. Sie legt die Datei in den Eingang; am PC macht Claude Code
+// daraus einen Whisky (docs/IMPORT.md, Abschnitt „Eingang aus der App“). Danach liegt die Datei in eingang/erledigt.
+const sauber = (name: string) => name.normalize("NFC").replace(/[^\p{L}\p{N}._-]+/gu, "_").slice(-80);
+
+export async function legeInEingang(datei: File): Promise<void> {
+  const jetzt = new Date();
+  const stempel = `${jetzt.toISOString().slice(0, 10)}_${jetzt.toTimeString().slice(0, 8).replace(/:/g, "")}`;
+  const name = `${stempel}_${sauber(datei.name || "foto.jpg")}`;
+  const q = quelle();
+  if (q === "lokal") return legeAb(`/daten/eingang/${encodeURIComponent(name)}`, datei);
+  if (q !== "dropbox") throw new Error("Zum Importieren erst mit Dropbox verbinden.");
+  await dbx.uploadBlob(`${DBX_EINGANG}/${name}`, datei, true);
+}
+
+/** Dateien, die im Eingang auf den Import warten. */
+export async function eingang(): Promise<string[]> {
+  const q = quelle();
+  if (q === "lokal") {
+    const r = await fetch("/daten/eingang");
+    return r.ok ? r.json() : [];
+  }
+  return q === "dropbox" ? (await dbx.listFolder(DBX_EINGANG)).sort() : [];
 }
 
 export async function speichereWhisky(whisky: Whisky, bild: NeuesBild | null): Promise<void> {

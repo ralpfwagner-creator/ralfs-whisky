@@ -14,17 +14,31 @@ const lokaleDaten = (): Plugin => ({
   apply: "serve",
   configureServer(server) {
     baueIndex();
-    // Bearbeiten aus der App (nur lokal): PUT schreibt nach data/whiskys
+    // Bearbeiten und Import aus der App (nur lokal): PUT schreibt nach data/whiskys bzw. import/eingang
+    const eingangOrdner = path.resolve("import/eingang");
     server.middlewares.use("/daten", (req, res, next) => {
-      if (req.method !== "PUT") return next();
       const url = decodeURIComponent((req.url ?? "").split("?")[0]);
+      if (req.method === "GET" && url === "/eingang") {
+        const dateien = fs.existsSync(eingangOrdner)
+          ? fs.readdirSync(eingangOrdner, { withFileTypes: true }).filter(d => d.isFile()).map(d => d.name).sort() : [];
+        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        return res.end(JSON.stringify(dateien));
+      }
+      if (req.method !== "PUT") return next();
       const ziel = /^\/whiskys\/([a-z0-9-]+)\/(whisky\.json|bild\.jpg|bild_klein\.jpg)$/.exec(url);
+      const eingang = /^\/eingang\/([^/\\]+)$/.exec(url);
       const fehler = (code: number, text: string) => { res.statusCode = code; res.end(text); };
-      if (!ziel) return fehler(400, "Unbekanntes Ziel");
+      if (!ziel && !eingang) return fehler(400, "Unbekanntes Ziel");
       const teile: Buffer[] = [];
       req.on("data", (t: Buffer) => teile.push(t));
       req.on("end", () => {
         const inhalt = Buffer.concat(teile);
+        if (eingang) {
+          fs.mkdirSync(eingangOrdner, { recursive: true });
+          fs.writeFileSync(path.join(eingangOrdner, path.basename(eingang[1])), inhalt);
+          return res.end("ok");
+        }
+        if (!ziel) return;
         const ordner = path.resolve("data/whiskys", ziel[1]);
         fs.mkdirSync(ordner, { recursive: true });
         if (ziel[2] === "whisky.json") {

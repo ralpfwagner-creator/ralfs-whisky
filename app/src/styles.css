@@ -241,7 +241,10 @@ div.titelbild { aspect-ratio: 16 / 9; }
 
 /* Kopfzeile: Import-Knopf neben dem Sync-Status */
 .kopf-knoepfe { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-.import-knopf { color: var(--akzent); font-weight: 600; }
+.plus-knopf {
+  flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--akzent); color: #fff; font-size: 1.4rem; font-weight: 600; line-height: 1; padding: 0 0 0.12rem;
+}
 .dialog h3 { margin: 1.1rem 0 0.4rem; font-size: 0.95rem; color: var(--leise); }
 .eingang-liste { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; word-break: break-all; }
 

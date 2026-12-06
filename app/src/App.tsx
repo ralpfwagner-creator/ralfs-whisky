@@ -3,6 +3,7 @@ import { useIndex, useBewertungen, nachAnmeldung, quelle } from "./daten.ts";
 import { Liste, OHNE_FILTER, type Filter } from "./Liste.tsx";
 import { WhiskyAnsicht } from "./WhiskyAnsicht.tsx";
 import { Bearbeiten } from "./Bearbeiten.tsx";
+import { ImportKnopf } from "./Import.tsx";
 import { Einstellungen, SyncAnzeige } from "./Einstellungen.tsx";
 
 // Einfache Navigation über den Hash: #/ = Liste, #/w/<id> = Whisky, #/w/<id>/bearbeiten = Whisky bearbeiten
@@ -32,7 +33,7 @@ function Haupt({ anmeldeFehler }: { anmeldeFehler: string | null }) {
   }, []);
 
   const dialog = einstellungen && <Einstellungen fehler={anmeldeFehler} schliessen={() => setEinstellungen(false)} />;
-  const kopfLeiste = <div className="kopf-knoepfe"><SyncAnzeige oeffnen={() => setEinstellungen(true)} /></div>;
+  const kopfLeiste = <div className="kopf-knoepfe">{quelle() !== "keine" && <ImportKnopf />}<SyncAnzeige oeffnen={() => setEinstellungen(true)} /></div>;
 
   if (!daten) {
     return (

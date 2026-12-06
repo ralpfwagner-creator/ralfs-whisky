@@ -6,6 +6,8 @@
 //               Füllt quelle.importiertAus, erstellt (älteste Seite) und den Import-Status.
 //   "bild":     "Islay/003/bild_1.png" (Seite/Bilddatei) oder voller Pfad; fehlt = bild_1 der ersten Seite, null = kein Bild
 //   "bildAusschnitt": {links, oben, breite, hoehe} in Pixeln, um die Flasche aus einem Screenshot zu schneiden
+//   "_eingang": Datei(en) aus dem App-Eingang (voller Pfad oder Liste, siehe tools/eingang.ts); kommen danach nach
+//               eingang/erledigt. Ohne "bild" wird das erste Foto zum Flaschenbild (PDF: kein Bild).
 //   "_ueberspringen": "Grund" → Seiten als übersprungen markieren (keine Whiskys, z. B. Allgemein)
 // Fehlende Felder bekommen Standardwerte (null, [], 0, false).
 import fs from "node:fs";
@@ -36,7 +38,10 @@ function merkeStatus(seiten: string[], wert: string) {
 }
 
 async function speichere(roh: any): Promise<boolean> {
-  const { _seiten = [], _ueberspringen, bild: bildAngabe, bildAusschnitt, ...r } = roh;
+  const { _seiten = [], _eingang: eingangRoh, _ueberspringen, bild: bildAngabe, bildAusschnitt, ...r } = roh;
+  const eingaenge: string[] = eingangRoh ? [eingangRoh].flat() : [];
+  const _eingang = eingaenge[0];
+  for (const e of eingaenge) if (!fs.existsSync(e)) throw new Error(`Eingangsdatei nicht gefunden: ${e}`);
   const seiten = (_seiten as string[]).map(seite);
   if (_ueberspringen) { merkeStatus(_seiten, `übersprungen: ${_ueberspringen}`); console.log(`ÜBERSPRUNGEN ${_seiten.join(", ")}`); return true; }
 
@@ -48,6 +53,7 @@ async function speichere(roh: any): Promise<boolean> {
   r.preisStufe ??= 0; r.bewertung ??= 0; r.favorit ??= false; r.nichtMeins ??= false;
   r.quelle = { url: null, importiertAus: null, ...r.quelle };
   if (seiten.length && !r.quelle.importiertAus) r.quelle.importiertAus = seiten.map(s => `OneNote: Whisky / ${s.abschnitt} / ${s.titel.trim()}`).join("\n");
+  if (_eingang && !r.quelle.importiertAus) r.quelle.importiertAus = `App-Import: ${eingaenge.map(e => path.basename(e)).join(", ")}`;
   r.erstellt ??= seiten.length ? seiten.map(s => s.erstellt).sort()[0] : jetzt;
   r.geaendert = jetzt;
 
@@ -57,9 +63,13 @@ async function speichere(roh: any): Promise<boolean> {
     const ordner = path.join(IMPORT, seiten[0].ordner);
     const erstes = fs.readdirSync(ordner).find(f => /^bild_1\./.test(f));
     bildDatei = erstes ? path.join(ordner, erstes) : null;
+  } else if (bildAngabe === undefined && _eingang) {
+    bildDatei = /\.pdf$/i.test(_eingang) ? null : _eingang;
   } else if (bildAngabe) {
     const m = /^([^/]+\/\d{3})\/(.+)$/.exec(bildAngabe);
-    bildDatei = m ? path.join(IMPORT, seite(m[1]).ordner, m[2]) : bildAngabe;
+    // Dateiname ohne Pfad neben der _eingang-Datei suchen (weitere Fotos desselben Whiskys)
+    bildDatei = m ? path.join(IMPORT, seite(m[1]).ordner, m[2])
+      : _eingang && !path.isAbsolute(bildAngabe) ? path.join(path.dirname(_eingang), bildAngabe) : bildAngabe;
   }
   r.bild = bildDatei ? "bild.jpg" : null;
 
@@ -84,6 +94,11 @@ async function speichere(roh: any): Promise<boolean> {
   }
   fs.writeFileSync(path.join(ordner, "whisky.json"), JSON.stringify(ergebnis.data, null, 2), "utf8");
   merkeStatus(_seiten, r.id);
+  for (const e of eingaenge) { // erledigt: aus dem Eingang räumen, damit die App sie nicht mehr als wartend zeigt
+    const erledigt = path.join(path.dirname(e), "erledigt");
+    fs.mkdirSync(erledigt, { recursive: true });
+    fs.renameSync(e, path.join(erledigt, path.basename(e)));
+  }
   console.log(`OK ${r.id}${bildDatei ? " (mit Bild)" : ""}`);
   return true;
 }

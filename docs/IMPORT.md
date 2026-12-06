@@ -11,6 +11,22 @@ baut `data/index.json` neu und kopiert alles in den Dropbox-App-Ordner, sobald e
 3. Entwürfe als JSON-Liste schreiben (Felder siehe Kopf von `tools/speichern.ts`), z. B. `import/entwuerfe-3.json`
 4. `npx tsx tools/speichern.ts import/entwuerfe-3.json`
 
+## Eingang aus der App
+
+In der App legt der runde „+“-Knopf oben Fotos, Screenshots oder PDFs in den Eingang
+(Dropbox: `Apps/Ralfs WHISKY/eingang`, ohne Dropbox: `import/eingang`).
+
+1. `npx tsx tools/eingang.ts` listet die wartenden Dateien mit vollem Pfad.
+2. Datei ansehen (Etikett, Preisschild, Tasting-Notiz) und einen Entwurf nach den Regeln unten schreiben.
+   Fehlendes (Region, Destillerie, Alter, Alkohol, Geschmack) aus dem Wissen über den Whisky ergänzen,
+   die Region nach der Destillerien-Übersicht.
+   - `"_eingang"`: voller Pfad der Datei, bei mehreren Fotos desselben Whiskys eine Liste
+   - `"bild"`: fehlt = das erste Foto wird das Flaschenbild (bei PDF kein Bild); ein Dateiname ohne Pfad
+     wird neben der Eingangsdatei gesucht; ggf. `bildAusschnitt`
+   - Ranking (`bewertung`, `favorit`, `nichtMeins`) und `preisStufe` nur, wenn Ralf es angibt
+3. `npx tsx tools/speichern.ts <entwurf.json>` legt den Whisky an, setzt `importiertAus` auf
+   „App-Import: …“, verschiebt die Datei(en) nach `eingang/erledigt` und kopiert alles in die Dropbox.
+
 ## Regeln
 
 | Thema | Regel |
