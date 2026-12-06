@@ -1,7 +1,7 @@
 // "App key" aus der Dropbox App Console (https://www.dropbox.com/developers/apps).
 // Der App key ist nicht geheim – das "App secret" wird NICHT benötigt (PKCE).
-// Leer = Dropbox noch nicht eingerichtet: die App läuft dann nur am PC mit den Daten aus data/ (docs/ANLEITUNG-Dropbox.md).
-export const DROPBOX_APP_KEY = '';
+// Dropbox-App „Ralf WHISKY App“ (Einrichtung: docs/ANLEITUNG-Dropbox.md)
+export const DROPBOX_APP_KEY = 'x0dl6nbzw4abv56';
 
 // Dateien im App-Ordner Dropbox/Apps/<App-Name>/
 //   index.json                  alle Whiskys (schreibt tools/nach-dropbox.ts vom PC aus)
