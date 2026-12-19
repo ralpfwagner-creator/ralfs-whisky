@@ -74,7 +74,7 @@ export function Liste({ index: { whiskys, bilder }, kopfLeiste, filter, setFilte
   return (
     <div className="seite">
       <header className="kopf">
-        <div className="titelzeile"><h1><Logo />Ralfs Whisky</h1>{kopfLeiste}</div>
+        <div className="titelzeile"><h1><Logo /><span className="titel-text">Ralfs Whisky<small className="app-version">Version {__APP_VERSION__}</small></span></h1>{kopfLeiste}</div>
         <div className="suchzeile">
           <input className="suche" type="search" placeholder="Suchen: Name, Destillerie, Geschmack, Fass …" value={filter.suche}
             onChange={e => setFilter({ ...filter, suche: e.target.value })} />

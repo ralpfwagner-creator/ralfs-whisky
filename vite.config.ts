@@ -62,8 +62,12 @@ const lokaleDaten = (): Plugin => ({
   },
 });
 
+const { version } = JSON.parse(fs.readFileSync(new URL("./package.json", import.meta.url), "utf8")) as { version: string };
+
 export default defineConfig({
   root: "app",
+  // Versionsnummer unter dem Namen oben links
+  define: { __APP_VERSION__: JSON.stringify(version) },
   // Lokal '/', auf GitHub Pages '/<repo-name>/' (wird beim Veröffentlichen gesetzt)
   base: process.env.BASE_PATH ?? "/",
   publicDir: "public",

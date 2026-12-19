@@ -363,3 +363,34 @@ div.flaschenbild { aspect-ratio: 3 / 4; }
 .klein { font-size: 0.85rem; }
 .karte-meta .bewertung, .karte-meta .nicht-meins-marke { margin-left: auto; }
 @media (max-width: 500px) { .karte-meta { flex-direction: row; } }
+
+/* ---------- iPhone: 2 bis 5 Kacheln pro Reihe per Zwei-Finger-Geste (kacheln.ts) ---------- */
+html.phone:has(.raster) { touch-action: pan-x pan-y; }
+html.phone[data-kacheln] .raster { grid-template-columns: repeat(var(--kacheln), minmax(0, 1fr)); }
+html.phone[data-kacheln="3"] .raster { gap: 0.5rem; }
+html.phone[data-kacheln="3"] .karte { border-radius: 10px; }
+html.phone[data-kacheln="3"] .karte-text { padding: 0.35rem 0.4rem 0.45rem; gap: 0.15rem; }
+html.phone[data-kacheln="3"] .karte-text strong { font-size: 0.78rem; }
+html.phone[data-kacheln="3"] .karte-meta, html.phone[data-kacheln="3"] .karte-unter { font-size: 0.68rem; }
+html.phone[data-kacheln="4"] .raster, html.phone[data-kacheln="5"] .raster { gap: 0.35rem; }
+html.phone[data-kacheln="4"] .karte, html.phone[data-kacheln="5"] .karte { border-radius: 8px; }
+html.phone[data-kacheln="4"] .karte-text, html.phone[data-kacheln="5"] .karte-text { padding: 0.25rem 0.3rem 0.3rem; gap: 0.1rem; }
+html.phone[data-kacheln="4"] .karte-text strong { font-size: 0.68rem; line-height: 1.2; }
+html.phone[data-kacheln="5"] .karte-text strong { font-size: 0.6rem; line-height: 1.2; }
+html.phone[data-kacheln="4"] .karte-meta, html.phone[data-kacheln="4"] .karte-unter,
+html.phone[data-kacheln="5"] .karte-meta, html.phone[data-kacheln="5"] .karte-unter { display: none; }
+html.phone[data-kacheln="4"] .ohne-bild, html.phone[data-kacheln="5"] .ohne-bild { font-size: 1.6rem; }
+.kachel-hinweis {
+  position: fixed; z-index: 50; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%);
+  padding: 8px 16px; border-radius: 999px; background: rgb(0 0 0 / 0.78); color: #fff; font-size: 0.9rem;
+  pointer-events: none; white-space: nowrap;
+}
+.kachel-hinweis[hidden] { display: none; }
+
+/* Versionsnummer klein unter dem Namen */
+.titelzeile h1 .titel-text { display: flex; flex-direction: column; line-height: 1.1; }
+.titelzeile h1 .app-version { font-size: 0.62rem; font-weight: 400; color: var(--leise); letter-spacing: 0.02em; }
+/* Regions-Etikett auf kleinen Kacheln mitverkleinern */
+html.phone[data-kacheln="3"] .karte .gebiet.klein { font-size: 0.55rem; padding: 0.1rem 0.4rem; top: 0.3rem; left: 0.3rem; }
+html.phone[data-kacheln="4"] .karte .gebiet.klein,
+html.phone[data-kacheln="5"] .karte .gebiet.klein { font-size: 0.42rem; padding: 0.05rem 0.3rem; top: 0.2rem; left: 0.2rem; letter-spacing: 0; max-width: calc(100% - 0.4rem); overflow: hidden; text-overflow: ellipsis; }

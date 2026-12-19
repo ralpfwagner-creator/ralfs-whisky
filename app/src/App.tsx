@@ -38,7 +38,7 @@ function Haupt({ anmeldeFehler }: { anmeldeFehler: string | null }) {
   if (!daten) {
     return (
       <div className="seite">
-        <header className="titelzeile"><h1><Logo />Ralfs Whisky</h1>{kopfLeiste}</header>
+        <header className="titelzeile"><h1><Logo /><span className="titel-text">Ralfs Whisky<small className="app-version">Version {__APP_VERSION__}</small></span></h1>{kopfLeiste}</header>
         <p className="hinweis">{fehler ? `Whiskys konnten nicht geladen werden: ${fehler}` : quelle() === "keine" ? "Noch nicht mit Dropbox verbunden." : "Lade Whiskys …"}</p>
         {dialog}
       </div>
